@@ -1,0 +1,26 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.idea/
+*.iws
+*.iml
+*.ipr
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+uploads/
+logs/
+*.log
+.env
+docker-compose.override.yml
+
+# Eclipse
+.factorypath
+# Maven effective pom dump
+.effective-pom.txt
