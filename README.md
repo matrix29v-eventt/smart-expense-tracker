@@ -22,7 +22,7 @@ A full-stack REST API for personal finance management built with Spring Boot. Tr
 | Layer          | Technology                                  |
 |----------------|---------------------------------------------|
 | Language       | Java 21                                     |
-| Framework      | Spring Boot 3.2                             |
+| Framework      | Spring Boot 3.4.4                           |
 | Security       | Spring Security + JWT                       |
 | Database       | PostgreSQL                                  |
 | ORM            | Spring Data JPA / Hibernate                 |
@@ -30,9 +30,9 @@ A full-stack REST API for personal finance management built with Spring Boot. Tr
 | Mapping        | MapStruct + Lombok                          |
 | Documentation  | SpringDoc OpenAPI (Swagger UI)              |
 | Validation     | Jakarta Bean Validation                     |
-| Export         | Apache POI (Excel), iText (PDF), Opencsv    |
+| Export         | Apache POI (Excel), iText (PDF), built-in CSV |
 | Email          | Spring Boot Starter Mail                    |
-| Scheduling     | Spring Boot Starter Quartz                  |
+| Scheduling     | Spring `@Scheduled`                         |
 | Containerization | Docker + Docker Compose                  |
 | CI/CD          | GitHub Actions                              |
 
@@ -48,7 +48,7 @@ A full-stack REST API for personal finance management built with Spring Boot. Tr
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/smart-expense-tracker.git
+git clone https://github.com/matrix29v-eventt/smart-expense-tracker.git
 cd smart-expense-tracker
 ```
 
@@ -233,7 +233,7 @@ The API uses JWT (JSON Web Token) for authentication.
 smart-expense-tracker/
 ├── src/
 │   └── main/
-│       ├── java/com/expensetracker/
+│       ├── java/com/smartexpense/
 │       │   ├── config/
 │       │   ├── controller/
 │       │   ├── dto/
@@ -245,21 +245,20 @@ smart-expense-tracker/
 │       │   ├── repository/
 │       │   ├── security/
 │       │   ├── service/
+│       │   │   └── impl/
 │       │   └── ExpenseTrackerApplication.java
 │       └── resources/
 │           ├── application.yml
-│           ├── application-dev.yml
-│           └── application-prod.yml
+│           └── application-test.yml
 ├── src/
 │   └── test/
-│       └── java/com/expensetracker/
+│       └── java/com/smartexpense/
 │           ├── controller/
 │           ├── service/
 │           └── repository/
 ├── postman/
 │   └── Smart_Expense_Tracker.postman_collection.json
-├── docker/
-│   └── Dockerfile
+├── Dockerfile
 ├── docker-compose.yml
 ├── pom.xml
 └── README.md
@@ -290,7 +289,7 @@ The pipeline runs on every push and pull request:
 3. **Docker Build** — Builds the Docker image
 4. **Deploy** — Deploys to the target environment on `main` branch merges
 
-Workflow file: `.github/workflows/ci-cd.yml`
+Workflow file: `.github/workflows/ci.yml`
 
 ## Deployment
 
